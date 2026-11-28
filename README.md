@@ -124,6 +124,47 @@ pnpm preview
 
 ---
 
+## ☁️ Despliegue en Cloudflare Pages
+
+El portafolio es un sitio estático (React + Vite) y se publica en **Cloudflare Pages** conectando el repositorio de Git. Ya no se usa GitHub Actions.
+
+### Desde el Dashboard (recomendado)
+
+1. Entra a **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+2. Autoriza tu cuenta de GitHub, selecciona el repositorio **Portafolio** y la rama `main`.
+3. Configura el build:
+
+   | Ajuste | Valor |
+   |--------|-------|
+   | Framework preset | Vite (o *None*) |
+   | Root directory | `/` (raíz del repositorio) |
+   | Build command | `pnpm install --frozen-lockfile && pnpm build` |
+   | Build output directory | `dist` |
+   | Node version | `22` (variable de entorno `NODE_VERSION=22`) |
+
+4. En **Settings → Environment variables** no hay variables `VITE_...` obligatorias. Opcionalmente define `VITE_BASE_PATH` si publicas bajo una subruta (por defecto `/`).
+5. Pulsa **Save and Deploy**. Cada push a `main` generará un nuevo despliegue automáticamente.
+
+La URL será `https://<nombre-del-proyecto>.pages.dev` (por ejemplo `https://portafolio.pages.dev/`).
+
+### Despliegue manual (opcional)
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm deploy:cf   # npx wrangler pages deploy dist
+```
+
+Si Wrangler solicita el nombre del proyecto, usa el mismo del Dashboard (o añade `--project-name <nombre>`).
+
+### Después del despliegue
+
+Actualiza la tabla **Demo & Proyectos en Vivo** de este README y los campos `liveUrl`/`downloadUrl` en `src/data/portfolioData.ts` con las URLs finales de Cloudflare Pages de FileFlow y Pong.
+
+Consulta la [**Guía de Despliegue**](docs/deployment.md) para más detalle.
+
+---
+
 ## 📬 Contacto
 
 * 📧 **Email:** [dherrera200106@gmail.com](mailto:dherrera200106@gmail.com)
