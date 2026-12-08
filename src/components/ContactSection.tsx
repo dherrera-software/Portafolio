@@ -13,7 +13,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contacto">
+    <section id="contacto" data-panel="contacto" className="content-panel">
       <div className="container">
         <div className="section-header">
           <div className="section-badge">
@@ -92,12 +92,14 @@ export const ContactSection: React.FC = () => {
 
         {/* Action Banner */}
         <div className="contact-banner">
-          <h3 className="contact-banner-title">
-            ¿Buscas un practicante o desarrollador junior? Hablemos.
-          </h3>
-          <p className="contact-banner-desc">
-            Estoy disponible para prácticas profesionales y puestos junior. Escríbeme por correo o LinkedIn.
-          </p>
+          <div className="contact-banner-copy">
+            <h3 className="contact-banner-title">
+              ¿Buscas un practicante o desarrollador junior? Hablemos.
+            </h3>
+            <p className="contact-banner-desc">
+              Estoy disponible para prácticas profesionales y puestos junior. Escríbeme por correo o LinkedIn.
+            </p>
+          </div>
           <div className="contact-banner-actions">
             <a href={`mailto:${PERSONAL_INFO.email}`} className="btn-primary">
               <Send size={18} />

@@ -4,10 +4,20 @@ import { PERSONAL_INFO, PROJECTS, TECH_CATEGORIES } from '../../data/portfolioDa
 
 const DESKTOP_PROJECT = PROJECTS.find((p) => p.id === 'fileflow-desktop');
 
+/** Terminal commands that switch the active content panel (Cobalt Bento) */
+const panelCommands: Record<string, string> = {
+  projects: 'proyectos',
+  privados: 'privados',
+  experience: 'experiencia',
+  skills: 'stack',
+  contact: 'contacto',
+};
+
 interface TerminalProps {
   isOpen: boolean;
   onClose: () => void;
   toggleTheme: () => void;
+  onNavigatePanel?: (panel: string) => void;
 }
 
 interface OutputEntry {
@@ -30,7 +40,7 @@ const useShortPrompt = () => {
   return isSmall ? 'diego:~$' : 'diego@portafolio:~$';
 };
 
-export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, toggleTheme }) => {
+export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, toggleTheme, onNavigatePanel }) => {
   const [inputVal, setInputVal] = useState('');
   const prompt = useShortPrompt();
   const [history, setHistory] = useState<OutputEntry[]>([
@@ -39,11 +49,11 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
       command: 'welcome',
       response: (
         <div>
-          <p style={{ color: '#38bdf8', fontWeight: 600, wordBreak: 'break-word' as const }}>
+          <p style={{ color: 'var(--terminal-accent)', fontWeight: 600, wordBreak: 'break-word' as const }}>
             Diego Herrera Terminal v1.0.0
           </p>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-            Escribe <span style={{ color: '#f59e0b', fontWeight: 600 }}>help</span> para ver los comandos disponibles o presiona los botones rápidos.
+          <p style={{ color: 'var(--terminal-muted)', marginTop: '0.2rem' }}>
+            Escribe <span style={{ color: 'var(--terminal-accent)', fontWeight: 600 }}>help</span> para ver los comandos disponibles o presiona los botones rápidos.
           </p>
         </div>
       ),
@@ -69,6 +79,10 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
     const cmd = rawCmd.trim().toLowerCase();
     if (!cmd) return;
 
+    if (panelCommands[cmd]) {
+      onNavigatePanel?.(panelCommands[cmd]);
+    }
+
     commandHistory.current.push(rawCmd);
     setHistoryIndex(-1);
 
@@ -78,18 +92,19 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
       case 'help':
         output = (
           <div className="terminal-help-grid">
-            <span style={{ color: '#38bdf8' }}>projects</span> <span>Lista los proyectos con enlaces directos</span>
-            <span style={{ color: '#38bdf8' }}>fileflow</span> <span>Abre FileFlow (conversor web) en nueva pestaña</span>
-            <span style={{ color: '#38bdf8' }}>desktop</span> <span>Descarga el instalador de FileFlow Desktop (Beta, Windows)</span>
-            <span style={{ color: '#38bdf8' }}>pong</span> <span>Abre Pong Retro Arcade en nueva pestaña</span>
-            <span style={{ color: '#38bdf8' }}>skills</span> <span>Muestra el stack tecnológico categorizado</span>
-            <span style={{ color: '#38bdf8' }}>experience</span> <span>Muestra la experiencia laboral</span>
-            <span style={{ color: '#38bdf8' }}>about</span> <span>Resumen del perfil profesional</span>
-            <span style={{ color: '#38bdf8' }}>contact</span> <span>Información de contacto directa</span>
-            <span style={{ color: '#38bdf8' }}>cv</span> <span>Descarga el CV de Diego en PDF</span>
-            <span style={{ color: '#38bdf8' }}>theme</span> <span>Alterna entre Modo Oscuro y Claro</span>
-            <span style={{ color: '#38bdf8' }}>clear</span> <span>Limpia la pantalla de la terminal</span>
-            <span style={{ color: '#38bdf8' }}>exit</span> <span>Cierra la ventana de la terminal</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>projects</span> <span>Lista los proyectos con enlaces directos</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>privados</span> <span>Muestra los sistemas privados y corporativos</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>fileflow</span> <span>Abre FileFlow (conversor web) en nueva pestaña</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>desktop</span> <span>Descarga el instalador de FileFlow Desktop (Beta, Windows)</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>pong</span> <span>Abre Pong Retro Arcade en nueva pestaña</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>skills</span> <span>Muestra el stack tecnológico categorizado</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>experience</span> <span>Muestra la experiencia laboral</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>about</span> <span>Resumen del perfil profesional</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>contact</span> <span>Información de contacto directa</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>cv</span> <span>Descarga el CV de Diego en PDF</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>theme</span> <span>Alterna entre Modo Oscuro y Claro</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>clear</span> <span>Limpia la pantalla de la terminal</span>
+            <span style={{ color: 'var(--terminal-accent)' }}>exit</span> <span>Cierra la ventana de la terminal</span>
           </div>
         );
         break;
@@ -97,12 +112,12 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
       case 'projects':
         output = (
           <div>
-            <p style={{ marginBottom: '0.5rem', color: 'var(--text-main)', fontWeight: 600 }}>
+            <p style={{ marginBottom: '0.5rem', color: 'var(--terminal-text)', fontWeight: 600 }}>
               Proyectos destacados disponibles:
             </p>
             {PROJECTS.map((p) => (
               <div key={p.id} style={{ marginBottom: '0.6rem' }}>
-                <span style={{ color: '#34d399', fontWeight: 600 }}>• {p.title}</span> - {p.subtitle}
+                <span style={{ color: 'var(--terminal-accent)', fontWeight: 600 }}>• {p.title}</span> - {p.subtitle}
                 <div style={{ marginTop: '0.2rem' }}>
                   {p.liveUrl && (
                     <a
@@ -144,9 +159,20 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
         );
         break;
 
+      case 'privados':
+        output = (
+          <div>
+            <p style={{ color: 'var(--terminal-accent)', fontWeight: 600, marginBottom: '0.35rem' }}>Sistemas privados</p>
+            <p style={{ color: 'var(--terminal-muted)' }}>
+              Sistema POS Aurora (Canvas API) · ERP Interno (Next.js + PostgreSQL + MySQL)
+            </p>
+          </div>
+        );
+        break;
+
       case 'fileflow':
         window.open('https://dherrera-software.github.io/FileFlow/', '_blank');
-        output = <p style={{ color: '#34d399' }}>Redirigiendo a FileFlow en nueva pestaña...</p>;
+        output = <p style={{ color: 'var(--terminal-accent)' }}>Redirigiendo a FileFlow en nueva pestaña...</p>;
         break;
 
       case 'desktop':
@@ -158,7 +184,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
           link.click();
           output = (
             <div>
-              <p style={{ color: '#34d399', marginBottom: '0.4rem' }}>
+              <p style={{ color: 'var(--terminal-accent)', marginBottom: '0.4rem' }}>
                 Descargando FileFlow Desktop Beta (Windows, 3,5 MB)...
               </p>
               <a
@@ -179,7 +205,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
 
       case 'pong':
         window.open('https://dherrera-software.github.io/Pong/', '_blank');
-        output = <p style={{ color: '#34d399' }}>Lanzando Pong – Retro Arcade Edition en nueva pestaña...</p>;
+        output = <p style={{ color: 'var(--terminal-accent)' }}>Lanzando Pong – Retro Arcade Edition en nueva pestaña...</p>;
         break;
 
       case 'skills':
@@ -187,8 +213,8 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
           <div>
             {TECH_CATEGORIES.map((cat) => (
               <p key={cat.category} style={{ marginBottom: '0.35rem' }}>
-                <span style={{ color: '#f59e0b', fontWeight: 600 }}>{cat.category}:</span>{' '}
-                <span style={{ color: 'var(--text-muted)' }}>
+                <span style={{ color: 'var(--terminal-accent)', fontWeight: 600 }}>{cat.category}:</span>{' '}
+                <span style={{ color: 'var(--terminal-muted)' }}>
                   {cat.items.map((i) => i.name).join(', ')}
                 </span>
               </p>
@@ -199,18 +225,18 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
 
       case 'about':
       case 'bio':
-        output = <p style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>{PERSONAL_INFO.about}</p>;
+        output = <p style={{ color: 'var(--terminal-muted)', lineHeight: 1.6 }}>{PERSONAL_INFO.about}</p>;
         break;
 
       case 'experience':
         output = (
           <div>
-            <p style={{ color: '#38bdf8', fontWeight: 600 }}>Empresoft Peru S.A.C. (2025 – Presente)</p>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>
+            <p style={{ color: 'var(--terminal-accent)', fontWeight: 600 }}>Empresoft Peru S.A.C. (2025 – Presente)</p>
+            <p style={{ color: 'var(--terminal-muted)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>
               Practicante Full Stack · Migración a Next.js (+20% mantenibilidad) y maquetación Figma con 100% de precisión.
             </p>
-            <p style={{ color: '#38bdf8', fontWeight: 600 }}>VAFTEC PERU S.A.C. (2024 – 2025)</p>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+            <p style={{ color: 'var(--terminal-accent)', fontWeight: 600 }}>VAFTEC PERU S.A.C. (2024 – 2025)</p>
+            <p style={{ color: 'var(--terminal-muted)', fontSize: '0.8rem' }}>
               Practicante Frontend · Plataforma Bigsei y librería de componentes modulares en React (-15% tiempo de desarrollo).
             </p>
           </div>
@@ -220,9 +246,9 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
       case 'contact':
         output = (
           <div>
-            <p>📧 Email: <a href={`mailto:${PERSONAL_INFO.email}`} style={{ color: '#38bdf8' }}>{PERSONAL_INFO.email}</a></p>
-            <p>💼 LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#38bdf8' }}>diego-herrera</a></p>
-            <p>🐙 GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" style={{ color: '#38bdf8' }}>github.com/{PERSONAL_INFO.githubUsername}</a></p>
+            <p>📧 Email: <a href={`mailto:${PERSONAL_INFO.email}`} style={{ color: 'var(--terminal-accent)' }}>{PERSONAL_INFO.email}</a></p>
+            <p>💼 LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--terminal-accent)' }}>diego-herrera</a></p>
+            <p>🐙 GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--terminal-accent)' }}>github.com/{PERSONAL_INFO.githubUsername}</a></p>
           </div>
         );
         break;
@@ -230,7 +256,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
       case 'cv':
         output = (
           <div>
-            <p style={{ color: '#34d399', marginBottom: '0.4rem' }}>Descargando Curriculum Vitae...</p>
+            <p style={{ color: 'var(--terminal-accent)', marginBottom: '0.4rem' }}>Descargando Curriculum Vitae...</p>
             <a
               href={PERSONAL_INFO.cvUrl}
               download="CV_Diego_Herrera.pdf"
@@ -252,7 +278,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
 
       case 'theme':
         toggleTheme();
-        output = <p style={{ color: '#a855f7' }}>Tema alternado correctamente (Claro ↔ Oscuro).</p>;
+        output = <p style={{ color: 'var(--terminal-accent)' }}>Tema alternado correctamente (Claro ↔ Oscuro).</p>;
         break;
 
       case 'clear':
@@ -270,7 +296,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
       default:
         output = (
           <p style={{ color: '#ef4444' }}>
-            Comando no reconocido: '{rawCmd}'. Escribe <span style={{ color: '#f59e0b', fontWeight: 600 }}>help</span> para ver la lista de comandos.
+            Comando no reconocido: '{rawCmd}'. Escribe <span style={{ color: 'var(--terminal-accent)', fontWeight: 600 }}>help</span> para ver la lista de comandos.
           </p>
         );
     }
@@ -318,7 +344,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
 
   if (!isOpen) return null;
 
-  const quickCommands = ['help', 'projects', 'fileflow', 'desktop', 'pong', 'skills', 'contact', 'cv', 'theme', 'clear'];
+  const quickCommands = ['help', 'projects', 'privados', 'fileflow', 'desktop', 'pong', 'skills', 'contact', 'cv', 'theme', 'clear'];
 
   return (
     <div className="terminal-backdrop" onClick={onClose}>
@@ -332,7 +358,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
           </div>
 
           <div className="terminal-title">
-            <Terminal size={14} color="#38bdf8" />
+            <Terminal size={14} color="var(--terminal-accent)" />
             <span>diego@terminal:~$</span>
           </div>
 
@@ -355,7 +381,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
 
         {/* Suggestions Bar */}
         <div className="terminal-suggestions-bar">
-          <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)' }}>Sugerencias:</span>
+          <span style={{ fontSize: '0.72rem', color: 'var(--terminal-muted)' }}>Sugerencias:</span>
           {quickCommands.map((cmd) => (
             <button
               key={cmd}
@@ -381,7 +407,7 @@ export const InteractiveTerminal: React.FC<TerminalProps> = ({ isOpen, onClose, 
             placeholder="Escribe un comando..."
             autoFocus
           />
-          <CornerDownLeft size={16} color="var(--text-subtle)" />
+          <CornerDownLeft size={16} color="var(--terminal-muted)" />
         </div>
       </div>
     </div>

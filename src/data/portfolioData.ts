@@ -7,11 +7,11 @@ export const PERSONAL_INFO: PersonalInfo = {
   name: "Diego Herrera Rodríguez",
   shortName: "Diego Herrera",
   role: "Desarrollador Full Stack Junior",
-  specialization: "Next.js · React · TypeScript",
+  specialization: "Next.js · React · TypeScript · Node.js",
   location: "Lima, Perú",
   availability: "Disponible para prácticas profesionales y puestos junior",
   about:
-    "Desarrollador de software full stack junior, con egreso de SENATI previsto para Julio del 2027, con experiencia en prácticas desarrollando interfaces con React y Next.js, consumiendo APIs REST y migrando sistemas legacy a arquitecturas web modernas. Trabajo con TypeScript, Node.js y bases de datos SQL, y despliego con Docker y GitHub Actions. En mis ratos libres desarrollo videojuegos.",
+    "Egreso de SENATI previsto para julio de 2027. En mis prácticas desarrollé interfaces con React y Next.js, consumí APIs REST y migré sistemas legacy. También trabajo con Node.js, SQL, Docker y GitHub Actions.",
   email: "dherrera200106@gmail.com",
   github: "https://github.com/dherrera-software",
   githubUsername: "dherrera-software",

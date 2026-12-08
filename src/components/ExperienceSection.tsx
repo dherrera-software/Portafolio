@@ -4,7 +4,7 @@ import { Briefcase, Calendar, MapPin } from 'lucide-react';
 
 export const ExperienceSection: React.FC = () => {
   return (
-    <section id="experiencia">
+    <section id="experiencia" data-panel="experiencia" className="content-panel">
       <div className="container">
         <div className="section-header">
           <div className="section-badge">

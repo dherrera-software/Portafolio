@@ -1,13 +1,23 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Heart, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './icons/BrandIcons';
+import { Mail } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="footer">
-      <div className="container">
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', marginBottom: '1.25rem' }}>
+      <div className="container footer-inner">
+        <p className="footer-copy">
+          © {new Date().getFullYear()} Diego Herrera Rodríguez · Lima, Perú
+        </p>
+
+        <p className="footer-meta">
+          <span>Ctrl + K para abrir terminal</span>
+          <span aria-hidden="true">·</span>
+          <span>React 19 · TypeScript · Vite</span>
+        </p>
+
+        <div className="footer-social">
           <a
             href={PERSONAL_INFO.github}
             target="_blank"
@@ -34,15 +44,6 @@ export const Footer: React.FC = () => {
             <Mail size={18} />
           </a>
         </div>
-
-        <p style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-          <span>© {new Date().getFullYear()} Diego Herrera Rodríguez. Diseñado con</span>
-          <Heart size={15} color="#ef4444" fill="#ef4444" />
-          <span>en Lima, Perú.</span>
-        </p>
-        <p style={{ marginTop: '0.4rem', fontSize: '0.8rem', color: 'var(--text-subtle)' }}>
-          Desarrollado con React 19, TypeScript y Vite.
-        </p>
       </div>
     </footer>
   );

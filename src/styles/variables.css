@@ -1,9 +1,14 @@
+/* =========================================
+   COBALT BENTO DESIGN SYSTEM
+   Base: stitch_portfolio_enhancement_project/concept_cobalt_bento
+   ========================================= */
 :root {
   /* ─── Typography ─── */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Geist Mono', ui-monospace, 'Cascadia Code', monospace;
+  --font-display: 'Outfit', 'DM Sans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  /* ─── Spacing (4px base) ─── */
+  /* ─── Spacing (4px base, 8px rhythm) ─── */
   --space-1:  0.25rem;   /*  4px */
   --space-2:  0.5rem;    /*  8px */
   --space-3:  0.75rem;   /* 12px */
@@ -24,86 +29,93 @@
   --radius-xl:   16px;
   --radius-full: 9999px;
 
-  /* ─── Transitions ─── */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* ─── Transitions (100–150ms, no bounce) ─── */
+  --ease-out: ease-out;
   --duration-fast:   150ms;
-  --duration-normal: 250ms;
+  --duration-normal: 200ms;
 
-  /* ─── Light Theme ─── */
-  --bg-main:              #ffffff;
-  --bg-surface:           #fafafa;
-  --bg-surface-elevated:  #f4f4f5;
-  --bg-card:              #ffffff;
-  --bg-card-hover:        #fafafa;
-  --border:               #e4e4e7;
-  --border-focus:         #a1a1aa;
-  --text-main:            #09090b;
-  --text-muted:           #3f3f46;
-  --text-subtle:          #71717a;
-  --text-faint:           #a1a1aa;
-  --accent:               #4f46e5;
-  --accent-hover:         #6366f1;
-  --accent-light:         rgba(79, 70, 229, 0.08);
-  --accent-secondary:     #6366f1;
-  --accent-secondary-light: rgba(99, 102, 241, 0.08);
-  --tag-bg:               #f4f4f5;
-  --tag-text:             #3f3f46;
-  --shadow-sm:            0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
-  --shadow-md:            0 2px 4px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.03);
-  --shadow-lg:            0 4px 12px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
-  --shadow-glow:          0 0 24px rgba(79, 70, 229, 0.1);
-  --nav-bg:               rgba(255, 255, 255, 0.82);
-  --status-bg:            rgba(34, 197, 94, 0.08);
-  --status-border:        rgba(34, 197, 94, 0.2);
-  --status-text:          #16a34a;
+  /* ─── Cobalt Bento · Light ─── */
+  --bg-main:              #F1F5F9;   /* cb-bg */
+  --bg-surface:           #F1F5F9;
+  --bg-surface-elevated:  #F1F5F9;
+  --bg-card:              #FFFFFF;   /* cb-card */
+  --bg-card-hover:        #FFFFFF;
+  --border:               #CBD5E1;   /* cb-border */
+  --border-focus:         #4338CA;   /* cb-indigo */
+  --text-main:            #0F172A;   /* cb-ink */
+  --text-muted:           #334155;   /* cb-muted */
+  --text-subtle:          #64748B;
+  --text-faint:           #94A3B8;
+  --accent:               #4338CA;   /* cb-indigo */
+  --accent-hover:         #3730A3;
+  --accent-light:         rgba(67, 56, 202, 0.08);
+  --accent-secondary:     #0F766E;   /* cb-teal */
+  --accent-secondary-light: rgba(15, 118, 110, 0.1);
+  --accent-secondary-soft:  #CCFBF1; /* cb-teal-soft */
+  --tag-bg:               #F1F5F9;
+  --tag-text:             #334155;
+  /* Cobalt Bento: hierarchy from hairlines + tonal steps, zero drop shadows */
+  --shadow-sm:            none;
+  --shadow-md:            none;
+  --shadow-lg:            none;
+  --shadow-glow:          none;
+  --nav-bg:               #FFFFFF;
+  --status-bg:            rgba(15, 118, 110, 0.1);   /* cb-teal-soft */
+  --status-border:        rgba(15, 118, 110, 0.25);
+  --status-text:          #0F766E;   /* cb-teal */
 
-  /* Terminal Colors (Light) */
-  --terminal-bg:          rgba(250, 250, 250, 0.96);
-  --terminal-header:      #e4e4e7;
-  --terminal-border:      #d4d4d8;
-  --terminal-text:        #09090b;
+  /* Terminal Colors (inverse dark block, per concept terminal drawer) */
+  --terminal-bg:          #0B1120;   /* cb-dark-bg */
+  --terminal-header:      #111827;   /* cb-dark-card */
+  --terminal-border:      #1E293B;   /* cb-dark-border */
+  --terminal-text:        #F8FAFC;   /* cb-dark-ink */
+  --terminal-accent:      #2DD4BF;   /* cb-dark-teal */
+  --terminal-muted:       #CBD5E1;   /* cb-dark-muted */
 
-  /* Cursor Tokens (RGB triplets for alpha compositing) */
-  --fc-accent:            79 70 229;   /* #4f46e5 */
-  --fc-accent-2:          99 102 241;  /* #6366f1 */
+  /* Cursor Tokens (kept for back-compat; custom cursor disabled) */
+  --fc-accent:            67 56 202;
+  --fc-accent-2:          129 140 248;
 }
 
 html.dark {
-  /* ─── Dark Theme (Linear-inspired surface ladder) ─── */
-  --bg-main:              #09090b;
-  --bg-surface:           #18181b;
-  --bg-surface-elevated:  #1f1f23;
-  --bg-card:              #18181b;
-  --bg-card-hover:        #1f1f23;
-  --border:               #27272a;
-  --border-focus:         #3f3f46;
-  --text-main:            #fafafa;
-  --text-muted:           #d4d4d8;
-  --text-subtle:          #a1a1aa;
-  --text-faint:           #71717a;
-  --accent:               #6366f1;
-  --accent-hover:         #818cf8;
-  --accent-light:         rgba(99, 102, 241, 0.12);
-  --accent-secondary:     #818cf8;
-  --accent-secondary-light: rgba(129, 140, 248, 0.1);
-  --tag-bg:               #27272a;
-  --tag-text:             #d4d4d8;
-  --shadow-sm:            0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03);
-  --shadow-md:            0 2px 4px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.04);
-  --shadow-lg:            0 4px 12px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
-  --shadow-glow:          0 0 24px rgba(99, 102, 241, 0.15);
-  --nav-bg:               rgba(9, 9, 11, 0.82);
-  --status-bg:            rgba(34, 197, 94, 0.1);
-  --status-border:        rgba(34, 197, 94, 0.25);
-  --status-text:          #4ade80;
+  /* ─── Cobalt Bento · Dark ─── */
+  --bg-main:              #0B1120;   /* cb-dark-bg */
+  --bg-surface:           #0B1120;
+  --bg-surface-elevated:  #111827;   /* cb-dark-card */
+  --bg-card:              #111827;
+  --bg-card-hover:        #111827;
+  --border:               #1E293B;   /* cb-dark-border */
+  --border-focus:         #818CF8;   /* cb-dark-indigo */
+  --text-main:            #F8FAFC;   /* cb-dark-ink */
+  --text-muted:           #CBD5E1;   /* cb-dark-muted */
+  --text-subtle:          #94A3B8;
+  --text-faint:           #64748B;
+  --accent:               #818CF8;   /* cb-dark-indigo */
+  --accent-hover:         #A5B4FC;
+  --accent-light:         rgba(129, 140, 248, 0.12);
+  --accent-secondary:     #2DD4BF;   /* cb-dark-teal */
+  --accent-secondary-light: rgba(45, 212, 191, 0.12);
+  --accent-secondary-soft:  #134E4A; /* cb-dark-teal-soft */
+  --tag-bg:               #111827;
+  --tag-text:             #CBD5E1;
+  --shadow-sm:            none;
+  --shadow-md:            none;
+  --shadow-lg:            none;
+  --shadow-glow:          none;
+  --nav-bg:               #111827;
+  --status-bg:            rgba(45, 212, 191, 0.1);
+  --status-border:        rgba(45, 212, 191, 0.25);
+  --status-text:          #2DD4BF;
 
   /* Terminal Colors (Dark) */
-  --terminal-bg:          rgba(9, 9, 11, 0.95);
-  --terminal-header:      #18181b;
-  --terminal-border:      #27272a;
-  --terminal-text:        #818cf8;
+  --terminal-bg:          #0B1120;
+  --terminal-header:      #111827;
+  --terminal-border:      #1E293B;
+  --terminal-text:        #F8FAFC;
+  --terminal-accent:      #2DD4BF;
+  --terminal-muted:       #CBD5E1;
 
   /* Cursor Tokens (RGB triplets for alpha compositing) */
-  --fc-accent:            99 102 241;  /* #6366f1 */
-  --fc-accent-2:          129 140 248; /* #818cf8 */
+  --fc-accent:            129 140 248;
+  --fc-accent-2:          45 212 191;
 }

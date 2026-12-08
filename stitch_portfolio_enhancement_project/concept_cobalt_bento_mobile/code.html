@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diego Herrera Rodríguez — Portafolio Móvil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'cb-bg': '#F1F5F9',
+            'cb-card': '#FFFFFF',
+            'cb-border': '#CBD5E1',
+            'cb-ink': '#0F172A',
+            'cb-muted': '#334155',
+            'cb-indigo': '#4338CA',
+            'cb-teal': '#0F766E',
+            'cb-teal-soft': '#CCFBF1',
+            'cb-dark-bg': '#0B1120',
+            'cb-dark-card': '#111827',
+            'cb-dark-border': '#1E293B',
+            'cb-dark-ink': '#F8FAFC',
+            'cb-dark-muted': '#CBD5E1',
+            'cb-dark-indigo': '#818CF8',
+            'cb-dark-teal': '#2DD4BF',
+            'cb-dark-teal-soft': '#134E4A',
+          },
+          fontFamily: {
+            'display': ['"Outfit"', 'sans-serif'],
+            'sans': ['"DM Sans"', 'sans-serif'],
+            'mono': ['"Fira Code"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fira+Code:wght@400;500&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-cb-bg dark:bg-cb-dark-bg text-cb-ink dark:text-cb-dark-ink font-sans min-h-[884px] antialiased transition-colors duration-150" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Header -->
+  <header class="sticky top-0 z-40 bg-cb-card dark:bg-cb-dark-card border-b border-cb-border dark:border-cb-dark-border">
+    <div class="px-4 h-14 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-cb-indigo text-cb-card font-display font-bold flex items-center justify-center text-xs">DH</span>
+        <span class="font-display font-bold text-base text-cb-ink dark:text-cb-dark-ink">Diego Herrera</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button id="cbm-theme-toggle" type="button" aria-label="Cambiar modo oscuro o claro" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-cb-border dark:border-cb-dark-border bg-cb-bg dark:bg-cb-dark-bg text-cb-ink dark:text-cb-dark-ink">
+          <span id="cbm-theme-icon" class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+
+        <button id="cbm-menu-toggle" type="button" aria-expanded="false" aria-label="Abrir menú de navegación" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-cb-border dark:border-cb-dark-border bg-cb-bg dark:bg-cb-dark-bg text-cb-ink dark:text-cb-dark-ink">
+          <span id="cbm-menu-icon" class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Menu -->
+    <nav id="cbm-mobile-menu" aria-label="Navegación móvil" class="hidden border-t border-cb-border dark:border-cb-dark-border bg-cb-card dark:bg-cb-dark-card px-4 py-3 flex-col gap-2 text-sm font-medium">
+      <a href="#proyectos" data-section="proyectos" class="cbm-nav-item py-1.5 text-cb-indigo dark:text-cb-dark-indigo font-semibold">Proyectos</a>
+      <a href="#privados" data-section="privados" class="cbm-nav-item py-1.5 text-cb-ink dark:text-cb-dark-ink">Sistemas privados</a>
+      <a href="#experiencia" data-section="experiencia" class="cbm-nav-item py-1.5 text-cb-ink dark:text-cb-dark-ink">Experiencia</a>
+      <a href="#stack" data-section="stack" class="cbm-nav-item py-1.5 text-cb-ink dark:text-cb-dark-ink">Stack</a>
+      <a href="#contacto" data-section="contacto" class="cbm-nav-item py-1.5 text-cb-ink dark:text-cb-dark-ink">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="px-4 py-4 flex flex-col gap-5">
+
+    <!-- 1. Name and Role + 2. Descargar CV Button -->
+    <section id="inicio" class="p-4 rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border flex flex-col gap-3">
+      <div class="inline-flex items-center gap-2 self-start px-2.5 py-0.5 rounded-full bg-cb-teal-soft dark:bg-cb-dark-teal-soft text-cb-teal dark:text-cb-dark-teal text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-cb-teal dark:bg-cb-dark-teal" aria-hidden="true"></span>
+        <span>Disponible · Lima, Perú</span>
+      </div>
+
+      <div class="flex flex-col gap-0.5">
+        <h1 class="font-display text-2xl font-extrabold tracking-tight text-cb-ink dark:text-cb-dark-ink">
+          Diego Herrera Rodríguez
+        </h1>
+        <p class="font-display text-base font-bold text-cb-indigo dark:text-cb-dark-indigo">
+          Full Stack Junior
+        </p>
+        <p class="font-mono text-xs text-cb-muted dark:text-cb-dark-muted pt-0.5 text-balance">
+          Next.js · React · TypeScript · Java · Spring Boot
+        </p>
+      </div>
+
+      <p class="text-sm text-cb-muted dark:text-cb-dark-muted leading-snug">
+        Estudiante de Ingeniería de Software con IA en SENATI (egreso Jul. 2027) con experiencia migrando sistemas legacy a Next.js, creando librerías en React y desplegando apps con Cloudflare Workers y Rust.
+      </p>
+
+      <div class="flex flex-col gap-2">
+        <a href="https://dherrera-software.github.io/Portafolio/CV_Diego_Herrera.pdf" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cb-indigo text-cb-card text-sm font-semibold">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Descargar CV</span>
+        </a>
+        <button id="cbm-copy-email" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-cb-border dark:border-cb-dark-border bg-cb-bg dark:bg-cb-dark-bg text-cb-ink dark:text-cb-dark-ink text-xs font-semibold">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+          <span id="cbm-copy-label">dherrera200106@gmail.com</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Key Metrics (Compact Single-Column Card) -->
+    <section aria-label="Métricas clave" class="rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border divide-y divide-cb-border dark:divide-cb-dark-border">
+      <div class="px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <p class="font-display text-xl font-extrabold text-cb-indigo dark:text-cb-dark-indigo">+20%</p>
+          <p class="text-xs text-cb-muted dark:text-cb-dark-muted">Mantenibilidad en Next.js (Empresoft)</p>
+        </div>
+        <span class="material-symbols-outlined text-cb-indigo dark:text-cb-dark-indigo text-[22px]" aria-hidden="true">trending_up</span>
+      </div>
+
+      <div class="px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <p class="font-display text-xl font-extrabold text-cb-teal dark:text-cb-dark-teal">-15%</p>
+          <p class="text-xs text-cb-muted dark:text-cb-dark-muted">Tiempo dev UI en React (VAFTEC)</p>
+        </div>
+        <span class="material-symbols-outlined text-cb-teal dark:text-cb-dark-teal text-[22px]" aria-hidden="true">speed</span>
+      </div>
+
+      <div class="px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <p class="font-display text-base font-extrabold text-cb-ink dark:text-cb-dark-ink">50 formatos · 476 rutas de conversión</p>
+          <p class="text-xs text-cb-muted dark:text-cb-dark-muted">Motor nativo offline en Rust (FileFlow Desktop)</p>
+        </div>
+        <span class="material-symbols-outlined text-cb-ink dark:text-cb-dark-ink text-[22px]" aria-hidden="true">memory</span>
+      </div>
+    </section>
+
+    <!-- 3. Projects (Public) -->
+    <section id="proyectos" data-panel="proyectos" class="flex flex-col gap-3">
+      <h2 class="font-display text-lg font-bold text-cb-ink dark:text-cb-dark-ink">Proyectos</h2>
+
+      <article class="rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border overflow-hidden flex flex-col">
+        <div class="aspect-video w-full bg-cb-bg dark:bg-cb-dark-bg border-b border-cb-border dark:border-cb-dark-border flex flex-col items-center justify-center gap-1 px-4 text-center">
+          <span class="material-symbols-outlined text-cb-indigo dark:text-cb-dark-indigo text-[24px]" aria-hidden="true">screenshot_monitor</span>
+          <span class="font-mono text-xs font-medium text-cb-muted dark:text-cb-dark-muted">Captura real: FileFlow</span>
+        </div>
+        <div class="p-4 flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-medium text-cb-teal dark:text-cb-dark-teal">Cloudflare Workers · Hono</span>
+          <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">FileFlow</h3>
+          <p class="text-sm text-cb-muted dark:text-cb-dark-muted leading-snug">Conversor web monorepo con React 19, validación MIME y 13 conversiones serverless.</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="https://dherrera-software.github.io/FileFlow/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-cb-indigo text-cb-card text-xs font-semibold">Probar en vivo</a>
+            <a href="https://github.com/dherrera-software/FileFlow" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-cb-border dark:border-cb-dark-border text-xs font-semibold">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border overflow-hidden flex flex-col">
+        <div class="aspect-video w-full bg-cb-bg dark:bg-cb-dark-bg border-b border-cb-border dark:border-cb-dark-border flex flex-col items-center justify-center gap-1 px-4 text-center">
+          <span class="material-symbols-outlined text-cb-indigo dark:text-cb-dark-indigo text-[24px]" aria-hidden="true">desktop_windows</span>
+          <span class="font-mono text-xs font-medium text-cb-muted dark:text-cb-dark-muted">Captura real: FileFlow Desktop</span>
+        </div>
+        <div class="p-4 flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-medium text-cb-indigo dark:text-cb-dark-indigo">Tauri 2 · Rust · Beta (3,5 MB)</span>
+          <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">FileFlow Desktop</h3>
+          <p class="text-sm text-cb-muted dark:text-cb-dark-muted leading-snug">Motor nativo 100% offline con 50 formatos, 476 rutas de conversión e instalador Windows.</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="https://dherrera-software.github.io/FileFlow/downloads/FileFlow-Setup.exe" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-cb-indigo text-cb-card text-xs font-semibold">Descargar Beta</a>
+            <a href="https://github.com/dherrera-software/FileFlow-Desktop" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-cb-border dark:border-cb-dark-border text-xs font-semibold">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border overflow-hidden flex flex-col">
+        <div class="aspect-video w-full bg-cb-bg dark:bg-cb-dark-bg border-b border-cb-border dark:border-cb-dark-border flex flex-col items-center justify-center gap-1 px-4 text-center">
+          <span class="material-symbols-outlined text-cb-indigo dark:text-cb-dark-indigo text-[24px]" aria-hidden="true">sports_esports</span>
+          <span class="font-mono text-xs font-medium text-cb-muted dark:text-cb-dark-muted">Captura real: Pong – Retro Arcade</span>
+        </div>
+        <div class="p-4 flex flex-col gap-1.5">
+          <span class="font-mono text-xs font-medium text-cb-teal dark:text-cb-dark-teal">Phaser 4 · HTML5 Canvas</span>
+          <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">Pong – Retro Arcade</h3>
+          <p class="text-sm text-cb-muted dark:text-cb-dark-muted leading-snug">Videojuego CRT con IA de 4 dificultades, muerte súbita, 2 jugadores locales y Web Audio API.</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="https://dherrera-software.github.io/Pong/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-cb-indigo text-cb-card text-xs font-semibold">Jugar ahora</a>
+            <a href="https://github.com/dherrera-software/Pong" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-cb-border dark:border-cb-dark-border text-xs font-semibold">GitHub</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sistemas privados -->
+    <section id="privados" data-panel="privados" class="hidden flex-col gap-3">
+      <h2 class="font-display text-lg font-bold text-cb-ink dark:text-cb-dark-ink">Sistemas privados</h2>
+
+      <article class="p-4 rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">Sistema POS Aurora</h3>
+          <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg font-mono text-xs font-medium text-cb-muted dark:text-cb-dark-muted">Privado</span>
+        </div>
+        <p class="font-mono text-xs font-medium text-cb-indigo dark:text-cb-dark-indigo">Next.js App Router · Canvas API · REST APIs</p>
+        <p class="text-sm text-cb-muted dark:text-cb-dark-muted leading-snug">Punto de venta para restaurantes con mapa gráfico interactivo en HTML5 Canvas y sincronización reactiva de inventarios.</p>
+      </article>
+
+      <article class="p-4 rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">ERP Interno de Gestión Administrativa</h3>
+          <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg font-mono text-xs font-medium text-cb-muted dark:text-cb-dark-muted">Privado</span>
+        </div>
+        <p class="font-mono text-xs font-medium text-cb-teal dark:text-cb-dark-teal">Next.js · PrimeReact · PostgreSQL · MySQL</p>
+        <p class="text-sm text-cb-muted dark:text-cb-dark-muted leading-snug">Sistema corporativo de contratos y salud ocupacional con tablas dinámicas, filtrado multicriterio y paginación server-side.</p>
+      </article>
+    </section>
+
+    <!-- 4. Experience -->
+    <section id="experiencia" data-panel="experiencia" class="hidden flex-col gap-3">
+      <h2 class="font-display text-lg font-bold text-cb-ink dark:text-cb-dark-ink">Experiencia y formación</h2>
+
+      <article class="p-4 rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border flex flex-col gap-1.5">
+        <span class="font-mono text-xs font-medium text-cb-indigo dark:text-cb-dark-indigo">2025 – Presente</span>
+        <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">Empresoft Peru S.A.C.</h3>
+        <p class="text-xs font-semibold text-cb-teal dark:text-cb-dark-teal">Practicante de Desarrollo Full Stack</p>
+        <ul class="text-xs text-cb-muted dark:text-cb-dark-muted flex flex-col gap-0.5 list-disc pl-4">
+          <li>Migración de sistemas legacy a Next.js (+20% mantenibilidad).</li>
+          <li>Interfaces con Next.js y PrimeReact siguiendo Figma.</li>
+          <li>Integración continua con Git y GitHub Flow.</li>
+        </ul>
+      </article>
+
+      <article class="p-4 rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border flex flex-col gap-1.5">
+        <span class="font-mono text-xs font-medium text-cb-muted dark:text-cb-dark-muted">2024 – 2025</span>
+        <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">VAFTEC PERU S.A.C.</h3>
+        <p class="text-xs font-semibold text-cb-indigo dark:text-cb-dark-indigo">Practicante Frontend (React.js)</p>
+        <ul class="text-xs text-cb-muted dark:text-cb-dark-muted flex flex-col gap-0.5 list-disc pl-4">
+          <li>Frontend responsivo de la plataforma web Bigsei.</li>
+          <li>Librería modular en React.js (-15% tiempo dev).</li>
+          <li>Optimización mediante gestión de estado y carga diferida.</li>
+        </ul>
+      </article>
+
+      <article class="p-4 rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border flex flex-col gap-1.5">
+        <span class="font-mono text-xs font-medium text-cb-teal dark:text-cb-dark-teal">Feb. 2024 – Jul. 2027</span>
+        <h3 class="font-display text-base font-bold text-cb-ink dark:text-cb-dark-ink">SENATI</h3>
+        <p class="text-xs font-semibold text-cb-indigo dark:text-cb-dark-indigo">Ing. de Software con Inteligencia Artificial</p>
+        <p class="text-xs text-cb-muted dark:text-cb-dark-muted leading-snug">
+          Carrera dual enfocada en arquitectura escalable, bases de datos SQL/NoSQL, POO, estructuras de datos e IA aplicada.
+        </p>
+      </article>
+    </section>
+
+    <!-- 5. Stack (Compact Grouped Card) -->
+    <section id="stack" data-panel="stack" class="hidden flex-col gap-3">
+      <h2 class="font-display text-lg font-bold text-cb-ink dark:text-cb-dark-ink">Stack técnico</h2>
+
+      <div class="rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border divide-y divide-cb-border dark:divide-cb-dark-border">
+        <div class="p-4 flex flex-col gap-2">
+          <h3 class="font-display text-sm font-bold text-cb-indigo dark:text-cb-dark-indigo">Uso diario</h3>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs font-medium text-cb-ink dark:text-cb-dark-ink">
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">TypeScript</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">React 19</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Next.js</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Node.js</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Tailwind CSS</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">PostgreSQL</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">REST APIs</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Git</span>
+          </div>
+        </div>
+
+        <div class="p-4 flex flex-col gap-2">
+          <h3 class="font-display text-sm font-bold text-cb-teal dark:text-cb-dark-teal">Con experiencia</h3>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs font-medium text-cb-ink dark:text-cb-dark-ink">
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Docker</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">GitHub Actions</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Cloudflare Workers</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Hono</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Tauri 2</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Rust</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">PrimeReact</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Figma</span>
+          </div>
+        </div>
+
+        <div class="p-4 flex flex-col gap-2">
+          <h3 class="font-display text-sm font-bold text-cb-ink dark:text-cb-dark-ink">Conocimientos base</h3>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs font-medium text-cb-ink dark:text-cb-dark-ink">
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Python</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">C# / .NET 8</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Java · Spring Boot</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Express</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">PHP</span>
+            <span class="px-2 py-0.5 rounded-md bg-cb-bg dark:bg-cb-dark-bg border border-cb-border dark:border-cb-dark-border">Linux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section id="contacto" data-panel="contacto" class="hidden p-4 rounded-2xl bg-cb-card dark:bg-cb-dark-card border border-cb-border dark:border-cb-dark-border flex-col gap-3">
+      <div>
+        <h2 class="font-display text-lg font-bold text-cb-ink dark:text-cb-dark-ink">Contacto</h2>
+        <p class="text-xs text-cb-muted dark:text-cb-dark-muted">Disponible en Lima, Perú y remoto para prácticas o roles Full Stack Junior.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <a href="mailto:dherrera200106@gmail.com" class="px-3.5 py-2 rounded-xl border border-cb-border dark:border-cb-dark-border text-xs font-semibold text-center">dherrera200106@gmail.com</a>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="https://github.com/dherrera-software" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border border-cb-border dark:border-cb-dark-border text-xs font-semibold text-center">GitHub</a>
+          <a href="https://linkedin.com/in/diego-herrera-282b3a432" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border border-cb-border dark:border-cb-dark-border text-xs font-semibold text-center">LinkedIn</a>
+        </div>
+        <a href="https://dherrera-software.github.io/Portafolio/CV_Diego_Herrera.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-cb-indigo text-cb-card text-xs font-semibold text-center">Descargar CV</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-cb-border dark:border-cb-dark-border bg-cb-card dark:bg-cb-dark-card px-4 py-3.5 text-center">
+    <span class="font-mono text-xs text-cb-muted dark:text-cb-dark-muted">© 2026 Diego Herrera Rodríguez · Lima, Perú</span>
+  </footer>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById("cbm-theme-toggle");
+      const themeIcon = document.getElementById("cbm-theme-icon");
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          html.classList.add("dark");
+          if (themeIcon) themeIcon.textContent = "light_mode";
+        } else {
+          html.classList.remove("dark");
+          if (themeIcon) themeIcon.textContent = "dark_mode";
+        }
+        try { localStorage.setItem("cb-theme", isDark ? "dark" : "light"); } catch (e) {}
+      }
+
+      try {
+        if (localStorage.getItem("cb-theme") === "dark") applyTheme(true);
+      } catch (e) {}
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          applyTheme(!html.classList.contains("dark"));
+        });
+      }
+
+      const menuBtn = document.getElementById("cbm-menu-toggle");
+      const menuIcon = document.getElementById("cbm-menu-icon");
+      const menu = document.getElementById("cbm-mobile-menu");
+      const navItems = document.querySelectorAll(".cbm-nav-item");
+      const panels = document.querySelectorAll("[data-panel]");
+
+      function showSection(name) {
+        panels.forEach(function (panel) {
+          const isMatch = panel.getAttribute("data-panel") === name;
+          panel.classList.toggle("hidden", !isMatch);
+          panel.classList.toggle("flex", isMatch);
+        });
+        navItems.forEach(function (item) {
+          const active = item.getAttribute("data-section") === name;
+          item.classList.toggle("text-cb-indigo", active);
+          item.classList.toggle("dark:text-cb-dark-indigo", active);
+          item.classList.toggle("font-semibold", active);
+          item.classList.toggle("text-cb-ink", !active);
+          item.classList.toggle("dark:text-cb-dark-ink", !active);
+        });
+      }
+
+      if (menuBtn && menu) {
+        menuBtn.addEventListener("click", function () {
+          const open = menu.classList.contains("hidden");
+          menu.classList.toggle("hidden", !open);
+          menu.classList.toggle("flex", open);
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (menuIcon) menuIcon.textContent = open ? "close" : "menu";
+        });
+        navItems.forEach(function (item) {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+            showSection(item.getAttribute("data-section"));
+            menu.classList.add("hidden");
+            menu.classList.remove("flex");
+            menuBtn.setAttribute("aria-expanded", "false");
+            if (menuIcon) menuIcon.textContent = "menu";
+          });
+        });
+      }
+
+      const copyBtn = document.getElementById("cbm-copy-email");
+      const copyLabel = document.getElementById("cbm-copy-label");
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText("dherrera200106@gmail.com").catch(function () {});
+          }
+          copyLabel.textContent = "Correo copiado";
+          setTimeout(function () { copyLabel.textContent = "dherrera200106@gmail.com"; }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

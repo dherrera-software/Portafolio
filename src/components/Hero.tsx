@@ -1,100 +1,123 @@
-import React from 'react';
-import { PERSONAL_INFO } from '../data/portfolioData';
-import { ArrowUpRight, FileDown, Mail, MapPin, Sparkles } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './icons/BrandIcons';
+import React, { useState } from 'react';
+import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
+import {
+  ArrowDown,
+  Check,
+  Copy,
+  Cpu,
+  FileDown,
+  Gauge,
+  TrendingUp,
+} from 'lucide-react';
 
-export const Hero: React.FC = () => {
-  const highlights = [
-    { label: 'Enfoque Principal', value: 'Next.js & TypeScript', sub: 'Arquitectura escalable' },
-    { label: 'Conversión FileFlow', value: '50 formatos', sub: 'Web + Desktop (Beta) · Tauri + Rust' },
-    { label: 'Precisión Figma', value: 'Fiel al diseño', sub: 'Interfaces implementadas desde prototipos de Figma' },
-    { label: 'Videojuegos Web', value: 'Phaser 4 Engine', sub: 'IA propia & estética CRT' },
+interface HeroProps {
+  onNavigate: (panel: string) => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
+  const [copied, setCopied] = useState(false);
+
+  const featuredImage = PROJECTS.find((p) => p.id === 'fileflow')?.image ?? '';
+
+  const metrics = [
+    { value: '+20%', label: 'Mantenibilidad en Next.js', sub: 'Empresoft Peru S.A.C.', icon: TrendingUp },
+    { value: '-15%', label: 'Tiempo de desarrollo de UI', sub: 'VAFTEC Peru S.A.C. · React', icon: Gauge },
+    { value: '50 formatos · 476 rutas', label: 'Conversión offline', sub: 'FileFlow Desktop · Beta · Rust', icon: Cpu },
   ];
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(PERSONAL_INFO.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   return (
     <section className="hero-section" id="inicio">
       <div className="container">
-        <div className="hero-status-pill">
-          <span className="status-indicator"></span>
-          <span>{PERSONAL_INFO.availability}</span>
-        </div>
-
-        <h1 className="hero-title">
-          Hola, soy <span className="text-gradient">{PERSONAL_INFO.shortName}</span>
-        </h1>
-
-        <div className="hero-role">
-          <span>{PERSONAL_INFO.role}</span>
-          <span className="hero-role-dot">•</span>
-          <span className="code-font hero-role-spec">{PERSONAL_INFO.specialization}</span>
-        </div>
-
-        <p className="hero-bio">{PERSONAL_INFO.about}</p>
-
-        <div className="hero-actions">
-          <a href="#proyectos" className="btn-primary">
-            <span>Ver Proyectos</span>
-            <ArrowUpRight size={18} />
-          </a>
-
-          <a
-            href={PERSONAL_INFO.cvUrl}
-            download="CV_Diego_Herrera.pdf"
-            className="btn-secondary download-cv"
-            title="Descargar Curriculum Vitae en PDF"
-          >
-            <FileDown size={18} />
-            <span>Descargar CV</span>
-          </a>
-        </div>
-
-        {/* Senior Engineering KPI Cards */}
-        <div className="hero-metrics-grid">
-          {highlights.map((h, i) => (
-            <div key={i} className="hero-metric-card">
-              <div className="metric-header">
-                <span className="metric-label">{h.label}</span>
-                <Sparkles size={13} className="metric-icon" />
-              </div>
-              <div className="metric-value">{h.value}</div>
-              <div className="metric-sub">{h.sub}</div>
+        <div className="hero-bento">
+          {/* Main executive intro tile */}
+          <div className="hero-tile hero-tile-main">
+            <div className="hero-status-pill">
+              <span className="status-indicator"></span>
+              <span>{PERSONAL_INFO.availability}</span>
+              <span className="hero-status-location" aria-hidden="true">·</span>
+              <span className="hero-status-location">{PERSONAL_INFO.location}</span>
             </div>
-          ))}
-        </div>
 
-        <div className="hero-meta">
-          <div className="hero-meta-item">
-            <MapPin size={17} className="meta-accent-icon" />
-            <span>{PERSONAL_INFO.location}</span>
+            <div className="hero-title-group">
+              <h1 className="hero-title">{PERSONAL_INFO.name}</h1>
+              <p className="hero-role-line">{PERSONAL_INFO.role}</p>
+            </div>
+
+            <p className="hero-spec code-font">{PERSONAL_INFO.specialization}</p>
+
+            <p className="hero-bio">{PERSONAL_INFO.about}</p>
+
+            <div className="hero-actions">
+              <a
+                href="#proyectos"
+                className="btn-primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('proyectos');
+                }}
+              >
+                <span>Ver proyectos</span>
+                <ArrowDown size={18} />
+              </a>
+
+              <a
+                href={PERSONAL_INFO.cvUrl}
+                download="CV_Diego_Herrera.pdf"
+                className="btn-secondary download-cv"
+                title="Descargar Curriculum Vitae en PDF"
+              >
+                <FileDown size={18} />
+                <span>Descargar CV</span>
+              </a>
+
+              <button type="button" className="btn-secondary hero-copy-email" onClick={handleCopyEmail}>
+                {copied ? <Check size={18} /> : <Copy size={18} />}
+                <span>{copied ? 'Correo copiado' : 'Copiar correo'}</span>
+              </button>
+            </div>
           </div>
 
-          <a
-            href={PERSONAL_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-meta-item"
-          >
-            <GithubIcon size={17} />
-            <span className="code-font">{PERSONAL_INFO.githubUsername}</span>
-          </a>
+          {/* Real project screenshot tile */}
+          <div className="hero-tile hero-tile-media">
+            <div className="hero-media-frame">
+              {featuredImage && (
+                <img
+                  src={featuredImage}
+                  alt="Captura de pantalla de FileFlow"
+                  loading="lazy"
+                />
+              )}
+            </div>
+            <span className="hero-media-label">FileFlow · Proyecto destacado</span>
+            <div className="hero-media-footer">
+              <div>
+                <p className="hero-media-title">FileFlow</p>
+                <p className="hero-media-sub">Conversor universal · Cloudflare Workers + React 19</p>
+              </div>
+              <span className="hero-media-chip">En vivo</span>
+            </div>
+          </div>
 
-          <a
-            href={PERSONAL_INFO.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-meta-item hero-meta-linkedin"
-          >
-            <LinkedinIcon size={17} />
-            <span>LinkedIn</span>
-          </a>
-
-          <a
-            href={`mailto:${PERSONAL_INFO.email}`}
-            className="hero-meta-item"
-          >
-            <Mail size={17} className="meta-accent-icon" />
-            <span>{PERSONAL_INFO.email}</span>
-          </a>
+          {/* Metric bento tiles */}
+          {metrics.map((m) => {
+            const Icon = m.icon;
+            return (
+              <div key={m.label} className="hero-metric-card">
+                <div className="metric-header">
+                  <span className="metric-label">{m.label}</span>
+                  <Icon size={18} className="metric-icon" />
+                </div>
+                <div className="metric-value">{m.value}</div>
+                <div className="metric-sub">{m.sub}</div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

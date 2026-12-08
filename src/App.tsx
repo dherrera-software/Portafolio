@@ -2,20 +2,43 @@ import { useState, useEffect } from 'react';
 import { useTheme } from './hooks/useTheme';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ProjectsSection } from './components/ProjectsSection';
+import {
+  PrivateSystemsSection,
+  ProjectsSection,
+} from './components/ProjectsSection';
 import { TechStackSection } from './components/TechStackSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { EducationSection } from './components/EducationSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { FuturisticCursor } from './components/ui/FuturisticCursor';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
 import { InteractiveTerminal } from './components/terminal/InteractiveTerminal';
-import { Terminal } from 'lucide-react';
+
+export type PanelId =
+  | 'proyectos'
+  | 'privados'
+  | 'stack'
+  | 'experiencia'
+  | 'formacion'
+  | 'contacto';
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState<PanelId>('proyectos');
+
+  const navigate = (panel: string) => {
+    if (
+      panel === 'proyectos' ||
+      panel === 'privados' ||
+      panel === 'stack' ||
+      panel === 'experiencia' ||
+      panel === 'formacion' ||
+      panel === 'contacto'
+    ) {
+      setActivePanel(panel);
+    }
+  };
 
   // Keyboard shortcut Ctrl+K or Cmd+K to toggle terminal
   useEffect(() => {
@@ -32,54 +55,37 @@ export function App() {
 
   return (
     <div className="portfolio-app">
-      {/* Futuristic Custom Cursor with HUD Reticle */}
-      <FuturisticCursor />
-
       {/* Top Scroll Progress Indicator */}
       <ScrollProgressBar />
-
-      {/* Ambient Cybernetic Lighting */}
-      <div className="bg-ambient-glow" aria-hidden="true">
-        <div className="glow-circle-1" />
-        <div className="glow-circle-2" />
-        <div className="glow-circle-3" />
-        <div className="cyber-grid-overlay" />
-      </div>
 
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
         onOpenTerminal={() => setIsTerminalOpen(true)}
+        activePanel={activePanel}
+        onNavigate={navigate}
       />
 
       <main id="main-content">
-        <Hero />
-        <ProjectsSection />
-        <TechStackSection />
-        <ExperienceSection />
-        <EducationSection />
-        <ContactSection />
+        <Hero onNavigate={navigate} />
+
+        {/* Contenido conmutable por la navegación superior (Cobalt Bento) */}
+        {activePanel === 'proyectos' && <ProjectsSection />}
+        {activePanel === 'privados' && <PrivateSystemsSection />}
+        {activePanel === 'stack' && <TechStackSection />}
+        {activePanel === 'experiencia' && <ExperienceSection />}
+        {activePanel === 'formacion' && <EducationSection />}
+        {activePanel === 'contacto' && <ContactSection />}
       </main>
 
       <Footer />
-
-      {/* Floating Quick Terminal Button */}
-      <button
-        type="button"
-        className="terminal-floating-btn"
-        onClick={() => setIsTerminalOpen(true)}
-        title="Abrir Terminal de Comandos (Ctrl + K)"
-        aria-label="Terminal interactiva"
-      >
-        <Terminal size={17} />
-        <span>Terminal</span>
-      </button>
 
       {/* Interactive Developer Terminal Modal */}
       <InteractiveTerminal
         isOpen={isTerminalOpen}
         onClose={() => setIsTerminalOpen(false)}
         toggleTheme={toggleTheme}
+        onNavigatePanel={navigate}
       />
     </div>
   );

@@ -1,13 +1,13 @@
-/* Navigation */
+/* =========================================
+   NAVIGATION · Cobalt Bento
+   ========================================= */
 .navbar-wrapper {
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
 }
 
 .navbar {
@@ -15,6 +15,7 @@
   align-items: center;
   justify-content: space-between;
   height: 64px;
+  gap: 1.5rem;
 }
 
 .nav-brand-group {
@@ -23,49 +24,35 @@
   gap: 0.65rem;
 }
 
-.nav-terminal-trigger {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--bg-surface-elevated);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: all var(--duration-fast) var(--ease-out);
-}
-
-.nav-terminal-trigger:hover {
-  border-color: var(--border-focus);
-  background: var(--bg-card-hover);
-  transform: translateY(-1px);
-}
-
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-weight: 600;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.05rem;
   color: var(--text-main);
   letter-spacing: -0.01em;
 }
 
-.brand-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
   background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   list-style: none;
 }
 
@@ -73,7 +60,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-muted);
-  transition: color var(--duration-fast) var(--ease-out);
+  transition: color var(--duration-fast) ease-out;
   position: relative;
   padding: 0.35rem 0;
   display: inline-flex;
@@ -82,7 +69,11 @@
 }
 
 .nav-link:hover, .nav-link.active {
-  color: var(--text-main);
+  color: var(--accent);
+}
+
+.nav-link.active {
+  font-weight: 600;
 }
 
 .active-nav-indicator {
@@ -92,8 +83,7 @@
   height: 2px;
   border-radius: var(--radius-full);
   background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  animation: navFadeIn 0.2s var(--ease-out) forwards;
+  animation: navFadeIn 0.15s ease-out forwards;
 }
 
 @keyframes navFadeIn {
@@ -104,7 +94,7 @@
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .nav-ctrl-btn {
@@ -114,15 +104,15 @@
 }
 
 .nav-cv-btn {
-  padding: 0.35rem 0.85rem;
-  font-size: 0.825rem;
-  min-height: 36px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  min-height: 38px;
 }
 
 /* Mobile Toggle Hamburger Button */
 .mobile-toggle {
   display: none;
-  background: var(--bg-surface-elevated);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   color: var(--text-main);
   cursor: pointer;
@@ -133,7 +123,7 @@
   touch-action: manipulation;
   align-items: center;
   justify-content: center;
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) ease-out;
 }
 
 .mobile-toggle:hover {
@@ -149,10 +139,8 @@
   position: fixed;
   inset: 64px 0 0 0;
   background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   z-index: 45;
-  animation: backdropFadeIn 0.2s var(--ease-out);
+  animation: backdropFadeIn 0.15s ease-out;
 }
 
 @keyframes backdropFadeIn {
@@ -160,30 +148,17 @@
   to { opacity: 1; }
 }
 
-/* Tablet adjustments (769px to 1024px) */
+/* Tablet adjustments */
 @media (min-width: 841px) and (max-width: 1024px) {
-  .nav-links {
-    gap: 1rem;
-  }
-  .nav-link {
-    font-size: 0.825rem;
-  }
-  .nav-ctrl-btn {
-    display: none;
-  }
+  .nav-links { gap: 1rem; }
+  .nav-link { font-size: 0.825rem; }
 }
 
 /* Mobile & Small Tablet (<= 840px) */
 @media (max-width: 840px) {
-  .nav-links {
-    display: none;
-  }
-  .nav-ctrl-btn {
-    display: none;
-  }
-  .mobile-toggle {
-    display: flex;
-  }
+  .nav-links { display: none; }
+  .mobile-toggle { display: flex; }
+  .nav-cv-btn { display: none; }
 
   .mobile-nav-drawer {
     display: block;
@@ -191,14 +166,13 @@
     top: 64px;
     left: 0;
     right: 0;
-    background: var(--bg-surface);
+    background: var(--bg-card);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
     max-height: 0;
     opacity: 0;
     overflow: hidden;
     pointer-events: none;
-    transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    transition: max-height 0.25s ease-out, opacity 0.2s ease-out;
     z-index: 50;
   }
 
@@ -235,19 +209,19 @@
     border-radius: var(--radius-md);
     background: var(--bg-surface-elevated);
     border: 1px solid transparent;
-    transition: all var(--duration-fast) var(--ease-out);
+    transition: border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out, background-color var(--duration-fast) ease-out;
     min-height: 46px;
   }
 
   .mobile-nav-link:hover, .mobile-nav-link.active {
     background: var(--accent-light);
     color: var(--accent);
-    border-color: rgba(99, 102, 241, 0.25);
+    border-color: rgba(67, 56, 202, 0.25);
   }
 
   .mobile-chevron {
     color: var(--text-subtle);
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--duration-fast) ease-out;
   }
 
   .mobile-nav-link.active .mobile-chevron {
@@ -257,7 +231,7 @@
 
   .mobile-nav-footer {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 0.75rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
@@ -271,20 +245,7 @@
   }
 }
 
-/* Extra small mobile (<= 480px) */
 @media (max-width: 480px) {
-  .nav-cv-btn span {
-    display: none;
-  }
-  .nav-cv-btn {
-    padding: 0.4rem 0.6rem;
-    min-width: 40px;
-    justify-content: center;
-  }
-  .nav-brand span:first-child {
-    font-size: 0.95rem;
-  }
-  .mobile-nav-footer {
-    grid-template-columns: 1fr;
-  }
+  .nav-brand span:not(.brand-mark) { font-size: 0.95rem; }
+  .mobile-nav-footer { grid-template-columns: 1fr; }
 }

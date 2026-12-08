@@ -4,7 +4,7 @@ import { GraduationCap, Calendar, MapPin, CheckCircle } from 'lucide-react';
 
 export const EducationSection: React.FC = () => {
   return (
-    <section id="formacion" style={{ background: 'var(--bg-surface)' }}>
+    <section id="formacion" data-panel="formacion" className="content-panel">
       <div className="container">
         <div className="section-header">
           <div className="section-badge">

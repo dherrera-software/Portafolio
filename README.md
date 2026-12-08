@@ -1,6 +1,6 @@
 # Diego Herrera — Portafolio | Desarrollador Full Stack Junior 🚀
 
-> Aplicación web interactiva y moderna desarrollada con **React 19**, **TypeScript** y **Vite**, diseñada con estética *Dark Mode* cyber/futurista, selector de tema claro/oscuro, terminal interactiva ejecutable (`Ctrl + K`) y enlaces directos a proyectos destacados en producción.
+> Aplicación web interactiva y moderna desarrollada con **React 19**, **TypeScript** y **Vite**, rediseñada con el sistema **Cobalt Bento**: layout bento, paleta azul índigo + teal, tipografía **Outfit / DM Sans / Fira Code**, modo claro/oscuro, terminal interactiva ejecutable (`Ctrl + K`) y enlaces directos a proyectos destacados en producción. Base de diseño en `stitch_portfolio_enhancement_project/`.
 
 ---
 
@@ -16,21 +16,21 @@
 
 ## ⚡ Características de la Plataforma
 
-* **🎯 Cursor Futurista Cyber-HUD (`FuturisticCursor`):**
-  Puntero de alta precisión con núcleo luminoso y anillo HUD seguidor mediante física *lerp* en `requestAnimationFrame`. Reacciona cinemáticamente con mirillas tácticas y expansión al pasar sobre tarjetas y botones, desactivándose automáticamente en pantallas táctiles (`pointer: coarse`).
+* **🎨 Sistema Cobalt Bento:**
+  Layout *bento* responsivo (hero, proyectos, sistemas privados, stack, experiencia, contacto), tarjetas blancas sobre canvas gris con bordes de `1px`, esquinas `16px`, cero sombras, acentos azul índigo + teal, tipografía *Outfit / DM Sans / Fira Code* y movimiento sutil `100–150ms`. Base en `stitch_portfolio_enhancement_project/concept_cobalt_bento` + `concept_cobalt_bento_mobile`.
 * **💻 Terminal Interactiva de Comandos (`InteractiveTerminal`):**
-  Consola accesible mediante el atajo global **`Ctrl + K`** (o botón flotante) que permite ejecutar comandos en tiempo real:
+  Consola accesible mediante el atajo global **`Ctrl + K`** o el botón **Ctrl+K** de la navegación; una sola entrada, sin botón flotante. Comandos en tiempo real:
   `help`, `projects`, `fileflow`, `desktop` (descarga el instalador de FileFlow Desktop), `pong`, `skills`, `experience`, `contact`, `cv`, `theme`, `clear`, `exit`.
 * **🌓 Modo Oscuro / Claro con Persistencia:**
   Toggle visual en el header con icono Sol/Luna y sincronización en `localStorage`.
 * **🔗 Tarjetas de Proyectos con Enlace Directo:**
   Las tarjetas de *FileFlow* y *Pong* redirigen a las aplicaciones desplegadas en vivo, mientras que *FileFlow Desktop* descarga su instalador Windows (13 conversiones en la web vs. 50 formatos / 476 rutas en el motor Rust). Todas incluyen captura, botón de código fuente y apertura en pestaña nueva.
-* **📈 Indicador de Scroll y Spy de Navegación:**
-  Barra superior de progreso de lectura y seguimiento dinámico de secciones mediante `IntersectionObserver`.
+* **📑 Navegación por Paneles (estilo Cobalt Bento):**
+  La navbar superior conmuta el contenido entre **Proyectos**, **Sistemas privados**, **Stack**, **Experiencia**, **Formación** y **Contacto**; el hero permanece visible. Funciona en desktop y mobile, marca el panel activo y se integra con comandos de terminal (`projects`, `privados`, `experience`, `skills`, `contact`). Barra superior de progreso de lectura.
 * **📄 Descarga Directa de Currículum:**
   Botón integrado para descargar `CV_Diego_Herrera.pdf` tanto en el Hero como en la sección de Contacto y desde la terminal.
 * **🏛️ Arquitectura Modular (Clean Code):**
-  Estructura tipada estrictamente en TypeScript (`src/types/portfolio.ts`), separación por custom hooks (`useTheme`, `useActiveSection`, `useScrollProgress`) y hojas de estilo modulares en `src/styles/` donde **ningún archivo supera las 500 líneas**.
+  Estructura tipada estrictamente en TypeScript (`src/types/portfolio.ts`), separación por custom hooks (`useTheme`, `useScrollProgress`) y hojas de estilo modulares en `src/styles/`. El rediseño mantiene los módulos separados por responsabilidad.
 
 ---
 
