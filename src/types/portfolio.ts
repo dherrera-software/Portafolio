@@ -4,6 +4,8 @@ export interface Project {
   subtitle: string;
   description: string;
   image: string;
+  /** Responsive screenshot candidates; `image` remains the full-size source. */
+  imageSrcSet?: string;
   images?: string[];
   tags: string[];
   liveUrl?: string;

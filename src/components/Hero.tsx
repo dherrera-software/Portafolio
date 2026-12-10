@@ -18,6 +18,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const [copied, setCopied] = useState(false);
 
   const featuredImage = PROJECTS.find((p) => p.id === 'fileflow')?.image ?? '';
+  const base = import.meta.env.BASE_URL || './';
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+  const featuredImageMobile = `${cleanBase}images/fileflow-mobile-390.png`;
 
   const metrics = [
     { value: '+20%', label: 'Mantenibilidad en Next.js', sub: 'Empresoft Peru S.A.C.', icon: TrendingUp },
@@ -39,9 +42,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           <div className="hero-tile hero-tile-main">
             <div className="hero-status-pill">
               <span className="status-indicator"></span>
-              <span>{PERSONAL_INFO.availability}</span>
-              <span className="hero-status-location" aria-hidden="true">·</span>
-              <span className="hero-status-location">{PERSONAL_INFO.location}</span>
+              <span className="hero-status-desktop">{PERSONAL_INFO.availability}</span>
+              <span className="hero-status-location hero-status-desktop" aria-hidden="true">·</span>
+              <span className="hero-status-location hero-status-desktop">{PERSONAL_INFO.location}</span>
+              <span className="hero-status-mobile">Disponible para prácticas · Lima, Perú</span>
             </div>
 
             <div className="hero-title-group">
@@ -51,7 +55,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
             <p className="hero-spec code-font">{PERSONAL_INFO.specialization}</p>
 
-            <p className="hero-bio">{PERSONAL_INFO.about}</p>
+            <p className="hero-bio hero-bio-desktop">{PERSONAL_INFO.about}</p>
+            <p className="hero-bio hero-bio-mobile">
+              Egreso de SENATI previsto para julio de 2027. En mis prácticas desarrollé interfaces con React y Next.js, consumí APIs REST y migré sistemas legacy. También trabajo con SQL, Docker y GitHub Actions.
+            </p>
 
             <div className="hero-actions">
               <a
@@ -87,11 +94,14 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           <div className="hero-tile hero-tile-media">
             <div className="hero-media-frame">
               {featuredImage && (
-                <img
-                  src={featuredImage}
-                  alt="Captura de pantalla de FileFlow"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(max-width: 480px)" srcSet={featuredImageMobile} />
+                  <img
+                    src={featuredImage}
+                    alt="Captura de FileFlow: conversor de archivos en línea"
+                    loading="lazy"
+                  />
+                </picture>
               )}
             </div>
             <span className="hero-media-label">FileFlow · Proyecto destacado</span>

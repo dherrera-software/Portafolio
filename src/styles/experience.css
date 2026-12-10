@@ -454,5 +454,48 @@ html.dark .stack-hierarchy { --stack-border-soft: rgba(255, 255, 255, 0.12); }
 }
 
 @media (max-width: 480px) {
-  .footer-inner { justify-content: center; text-align: center; }
+  .footer {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+  }
+
+  .footer-copy,
+  .footer-meta {
+    width: 100%;
+    color: var(--text-muted);
+  }
+
+  .footer-meta {
+    justify-content: center;
+    flex-wrap: nowrap;
+    margin-top: 6px;
+  }
+
+  .footer-terminal-hint,
+  .footer-meta-sep { display: none; }
+
+  .footer-tech { white-space: nowrap; }
+
+  .footer-social {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .footer-social .theme-toggle-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
 }

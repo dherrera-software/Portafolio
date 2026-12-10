@@ -247,5 +247,6 @@
 
 @media (max-width: 480px) {
   .nav-brand span:not(.brand-mark) { font-size: 0.95rem; }
+  .nav-ctrl-btn { display: none; }
   .mobile-nav-footer { grid-template-columns: 1fr; }
 }

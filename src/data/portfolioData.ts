@@ -27,6 +27,11 @@ export const PROJECTS: Project[] = [
     description:
       "Conversor de archivos de alta fidelidad construido en arquitectura monorepo desacoplada. La versión web ejecuta 13 conversiones compatibles con Cloudflare Workers (Hono + React 19) con validación MIME, políticas CORS y despliegue CI/CD automatizado; cuando se necesitan formatos avanzados, ofrece acceso a la versión de escritorio en fase Beta con motor nativo en Rust.",
     image: `${cleanBase}images/fileflow.png`,
+    imageSrcSet: [
+      `${cleanBase}images/fileflow-card-480.png 480w`,
+      `${cleanBase}images/fileflow-card-960.png 960w`,
+      `${cleanBase}images/fileflow-card-1440.png 1440w`,
+    ].join(', '),
     tags: [
       "React 19",
       "TypeScript",
@@ -54,6 +59,11 @@ export const PROJECTS: Project[] = [
     description:
       "Versión de escritorio en fase Beta construida con Tauri 2 y un motor en Rust para conversiones avanzadas sin conexión a internet ni dependencia del backend: 50 formatos y 476 rutas optimizadas. Actualmente disponible en versión Beta pública con instalador para Windows y código abierto en GitHub.",
     image: `${cleanBase}images/fileflow-desktop.png`,
+    imageSrcSet: [
+      `${cleanBase}images/fileflow-desktop-card-480.png 480w`,
+      `${cleanBase}images/fileflow-desktop-card-960.png 960w`,
+      `${cleanBase}images/fileflow-desktop-card-1440.png 1440w`,
+    ].join(', '),
     tags: ["Tauri 2", "Rust", "React 19", "TypeScript", "Vite", "Beta", "GitHub Actions"],
     downloadUrl: "https://dherrera-software.github.io/FileFlow/downloads/FileFlow-Setup.exe",
     githubUrl: "https://github.com/dherrera-software/FileFlow-Desktop",
@@ -72,6 +82,11 @@ export const PROJECTS: Project[] = [
     description:
       "Reinvención nostálgica del clásico arcade con estética CRT interactiva, desarrollado con Phaser 4, TypeScript y Vite. Cuenta con modo 1 jugador contra IA con 4 niveles de dificultad desafiantes (NOOB, MEDIUM, HARD, INFERNO), modo 2 jugadores local, temporizador de 60 segundos con muerte súbita, incremento progresivo de velocidad de pelota, navegación total por teclado y audio persistente.",
     image: `${cleanBase}images/pong.png`,
+    imageSrcSet: [
+      `${cleanBase}images/pong-card-480.png 480w`,
+      `${cleanBase}images/pong-card-960.png 960w`,
+      `${cleanBase}images/pong-card-1440.png 1440w`,
+    ].join(', '),
     tags: ["Phaser 4", "TypeScript", "Vite", "HTML5 Canvas", "GitHub Actions", "Web Audio API"],
     liveUrl: "https://dherrera-software.github.io/Pong/",
     githubUrl: "https://github.com/dherrera-software/Pong",

@@ -12,9 +12,9 @@ export const Footer: React.FC = () => {
         </p>
 
         <p className="footer-meta">
-          <span>Ctrl + K para abrir terminal</span>
-          <span aria-hidden="true">·</span>
-          <span>React 19 · TypeScript · Vite</span>
+          <span className="footer-terminal-hint">Ctrl + K para abrir terminal</span>
+          <span className="footer-meta-sep" aria-hidden="true">·</span>
+          <span className="footer-tech">React 19 · TypeScript · Vite</span>
         </p>
 
         <div className="footer-social">
@@ -24,6 +24,7 @@ export const Footer: React.FC = () => {
             rel="noopener noreferrer"
             className="theme-toggle-btn"
             title="GitHub"
+            aria-label="GitHub"
           >
             <GithubIcon size={18} />
           </a>
@@ -33,6 +34,7 @@ export const Footer: React.FC = () => {
             rel="noopener noreferrer"
             className="theme-toggle-btn"
             title="LinkedIn"
+            aria-label="LinkedIn"
           >
             <LinkedinIcon size={18} />
           </a>
@@ -40,6 +42,7 @@ export const Footer: React.FC = () => {
             href={`mailto:${PERSONAL_INFO.email}`}
             className="theme-toggle-btn"
             title="Email"
+            aria-label="Correo electrónico"
           >
             <Mail size={18} />
           </a>

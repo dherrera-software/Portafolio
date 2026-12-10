@@ -34,8 +34,11 @@ export const ProjectsSection: React.FC = () => {
                     <div className="project-image-box">
                       <img
                         src={project.image}
+                        srcSet={project.imageSrcSet}
+                        sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         alt={`Captura de pantalla de ${project.title}`}
                         loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <div className="project-badge-overlay">

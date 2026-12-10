@@ -65,6 +65,7 @@
 }
 
 .hero-status-location { color: inherit; }
+.hero-status-mobile { display: none; }
 
 .hero-title-group {
   display: flex;
@@ -98,6 +99,7 @@
   color: var(--text-muted);
   max-width: 60ch;
 }
+.hero-bio-mobile { display: none; }
 
 .hero-actions {
   display: flex;
@@ -228,6 +230,7 @@
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 1rem;
   align-items: stretch;
 }
@@ -235,7 +238,7 @@
 .project-card-link {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   text-decoration: none;
   color: inherit;
   background: var(--bg-card);
@@ -269,8 +272,6 @@
   transition: transform var(--duration-normal) ease-out;
 }
 
-.project-card-link:hover .project-image-box img { transform: scale(1.02); }
-
 .project-badge-overlay {
   display: flex;
   align-items: center;
@@ -283,7 +284,13 @@
   border-bottom: 1px solid var(--border);
 }
 
-.project-content { padding: 1rem; }
+.project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1rem;
+  padding-top: 20px;
+}
 
 .project-title-row {
   display: flex;
@@ -404,6 +411,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  margin-top: auto;
   padding-top: 0.85rem;
   border-top: 1px solid var(--border);
 }
@@ -553,4 +561,118 @@
   .hero-metric-card { grid-column: span 1; }
   .projects-grid { grid-template-columns: 1fr; }
   .project-footer-actions { flex-wrap: wrap; }
+}
+
+/* ─── Mobile only (≤480px) · light + dark shared tokens ─── */
+@media (max-width: 480px) {
+  .hero-bento { gap: 16px; }
+  .hero-tile-main { gap: 16px; }
+  .hero-tile-media { gap: 16px; }
+  .hero-actions { gap: 16px; }
+
+  /* Availability · one compact line */
+  .hero-status-pill {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    max-width: 100%;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .hero-status-pill .status-indicator {
+    align-self: center;
+    flex: 0 0 7px;
+  }
+  .hero-status-desktop { display: none; }
+  .hero-status-mobile {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  /* Bio copy · mobile-only wording */
+  .hero-bio-desktop { display: none; }
+  .hero-bio-mobile { display: block; }
+
+  /* Buttons · Download full width, then two equal secondary columns */
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    align-items: stretch;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+  .hero-actions .download-cv {
+    order: -1;
+    grid-column: 1 / -1;
+    background: var(--accent);
+    color: #ffffff;
+    border-color: transparent;
+  }
+  .hero-actions .download-cv:hover {
+    background: var(--accent-hover);
+    color: #ffffff;
+    border-color: transparent;
+    opacity: 0.95;
+  }
+  html.dark .hero-actions .download-cv,
+  html.dark .hero-actions .download-cv:hover {
+    color: #0F172A;
+  }
+
+  /* Ver proyectos · secondary instead of primary on mobile */
+  .hero-actions .btn-primary {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border);
+  }
+  .hero-actions .btn-primary:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-main);
+    border-color: var(--accent);
+    opacity: 1;
+  }
+  html.dark .hero-actions .btn-primary {
+    color: var(--text-main);
+  }
+
+  /* Featured FileFlow · mobile screenshot + fixed 240px frame */
+  .hero-media-frame {
+    aspect-ratio: auto;
+    height: 240px;
+    max-width: 100%;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  .hero-media-frame::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--bg-card));
+    pointer-events: none;
+  }
+  .hero-media-frame picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-media-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .hero-media-label { font-size: 0.9rem; }
+  .hero-media-sub { font-size: 0.875rem; }
+  .hero-media-footer > div { min-width: 0; }
+  .hero-media-sub { overflow-wrap: anywhere; }
 }

@@ -124,44 +124,33 @@ pnpm preview
 
 ---
 
-## ☁️ Despliegue en Cloudflare Pages
+## 🚀 Despliegue en GitHub Pages
 
-El portafolio es un sitio estático (React + Vite) y se publica en **Cloudflare Pages** conectando el repositorio de Git. Ya no se usa GitHub Actions.
+El sitio se publica automáticamente con el workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) en cada push a `main` (o manualmente desde **Actions → Deploy to GitHub Pages → Run workflow**).
 
-### Desde el Dashboard (recomendado)
+### Configuración inicial (solo una vez)
 
-1. Entra a **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-2. Autoriza tu cuenta de GitHub, selecciona el repositorio **Portafolio** y la rama `main`.
-3. Configura el build:
+1. En GitHub entra a **Settings → Pages**.
+2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
+3. Haz push a `main` o ejecuta el workflow manualmente.
 
-   | Ajuste | Valor |
-   |--------|-------|
-   | Framework preset | Vite (o *None*) |
-   | Root directory | `/` (raíz del repositorio) |
-   | Build command | `pnpm install --frozen-lockfile && pnpm build` |
-   | Build output directory | `dist` |
-   | Node version | `22` (variable de entorno `NODE_VERSION=22`) |
+La URL será `https://dherrera-software.github.io/Portafolio/`.
 
-4. En **Settings → Environment variables** no hay variables `VITE_...` obligatorias. Opcionalmente define `VITE_BASE_PATH` si publicas bajo una subruta (por defecto `/`).
-5. Pulsa **Save and Deploy**. Cada push a `main` generará un nuevo despliegue automáticamente.
+El workflow instala pnpm y Node 22, ejecuta `pnpm build` con `VITE_BASE_PATH=/Portafolio/`, sube `dist/` como artefacto y lo publica con OIDC (sin rama `gh-pages`).
 
-La URL será `https://<nombre-del-proyecto>.pages.dev` (por ejemplo `https://portafolio.pages.dev/`).
-
-### Despliegue manual (opcional)
+### Verificar el build de Pages en local
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm build
-pnpm deploy:cf   # npx wrangler pages deploy dist
+# Bash
+VITE_BASE_PATH=/Portafolio/ pnpm build
+
+# PowerShell
+$env:VITE_BASE_PATH='/Portafolio/'; pnpm build
 ```
 
-Si Wrangler solicita el nombre del proyecto, usa el mismo del Dashboard (o añade `--project-name <nombre>`).
+### Cloudflare Pages (alternativa)
 
-### Después del despliegue
-
-Actualiza la tabla **Demo & Proyectos en Vivo** de este README y los campos `liveUrl`/`downloadUrl` en `src/data/portfolioData.ts` con las URLs finales de Cloudflare Pages de FileFlow y Pong.
-
-Consulta la [**Guía de Despliegue**](docs/deployment.md) para más detalle.
+El proyecto también puede publicarse en Cloudflare Pages con `pnpm build` y salida en `dist/`; revisa la sección correspondiente en la [**Guía de Despliegue**](docs/deployment.md).
 
 ---
 
